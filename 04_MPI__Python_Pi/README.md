@@ -1,7 +1,7 @@
 # 使用Python實作MPI
 雖然利用C語言實作MPI是最高效率的方式，但有大部分人接觸語言都以Python為主，因此本章節想要示範如何用Python實作MPI，但是必須提醒使用Python除了效率降低之外編譯器也較C and C++更加不穩定，需時常檢查其狀態
 
-本程式使用 Python 的 **`mpi4py`** 與 **`NumPy`** 實作大量數據的pi並統計其中個數值總共有多少個，可以極大展示MPI的優勢
+本程式使用 Python 的 **`mpi4py`** 與 **`NumPy`** 實作大量數據的圓周率$pi$並統計其中個數值總共有多少個，可以極大展示MPI的優勢
 記得該指令大多不會預先安裝於Anaonda or Miniconda當中，需先執行`conda install -c conda-forge mpi4py numpy`來載入該函式庫
 
 ## 簡易程式想法

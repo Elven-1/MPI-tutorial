@@ -17,21 +17,14 @@
 3. **極高的可攜性與擴展性**
    使用 MPI 撰寫的程式碼具備高度標準化特性。同一份程式碼，無需修改邏輯就能在個人筆電（如 WSL 環境）上用 4 個核心進行測試，也能直接部署到擁有數千個節點的超級電腦上進行大規模運算。
 
----
-
-## 閱讀程式碼前的核心觀念：SPMD
-
-在進入範例之前，請先掌握 MPI 最基本的執行模式——**SPMD（Single Program, Multiple Data，單一程式多資料流）**：
-
-* **同一份程式碼：** 啟動平行運算時，所有核心執行的都是完全相同的執行檔。
-* **不同的分工身分：** 每個行程在啟動後都會取得專屬的編號（**`Rank`**，從 `0` 開始）以及總行程數（**`Size`**）。程式透過 `if (rank == 0)` 等條件判斷，讓不同編號的核心各自負責不同的計算區塊與通訊任務。
 
 ## 學習路線與程式目錄 (Roadmap)
 
 本專案按照學習分為三個階段，建議依序閱讀與實作：
 
-| 階段 | 主題與語言 | 核心 MPI 函式 | 學習目標 |
+| 階段 | 主題與語言 | 核心 MPI 指令或函式庫 |
 | :--- | :--- | :--- | :--- |
-| **[01. C語言實作](./01_MPI_Basics_C/)** | C 語言點對點通訊 | `MPI_Init`, `MPI_Send`, `MPI_Recv` | 理解 SPMD 架構與阻塞式通訊時序控制 |
-| **[02. C++進階結構](./02_MPI_Topology_CPP/)** | C++ 虛擬拓撲架構 | `MPI_Cart_create`, `MPI_Cart_sub` | 掌握高維度網格座標映射與子通訊器切分 |
-| **[03. MPI效能測試](./03_MPI_IO_Benchmark_CPP/)** | C++ 平行檔案讀寫 | `MPI_File_set_view`, `MPI_File_read_all` | 比較連續/非連續資料與獨立/集體 I/O 的讀寫效能 |
+| **[01. C語言實作](./01_MPI_Basics_C/)** | C 語言點對點通訊 | `MPI_Init`, `MPI_Send`, `MPI_Recv` | 
+| **[02. C++進階結構](./02_MPI_Topology_CPP/)** | C++ 虛擬拓撲架構 | `MPI_Cart_create`, `MPI_Cart_sub` | 
+| **[03. MPI效能測試](./03_MPI_IO_Benchmark_CPP/)** | C++ 平行檔案讀寫 | `MPI_File_set_view`, `MPI_File_read_all` | 
+| **[04. 使用Python實作](./04_MPI_Python_Pi)** | Python 平行檔案讀取 | `mpi4py`, `numpy` | 
